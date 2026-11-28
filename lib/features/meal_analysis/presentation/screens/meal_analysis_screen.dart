@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -13,6 +15,8 @@ import '../../data/services/meal_analysis_service.dart';
 import '../widgets/meal_input.dart';
 import '../widgets/meal_image_picker.dart';
 import '../widgets/nutrition_result_card.dart';
+
+enum _BackendStatus { checking, connected, offline }
 
 class MealAnalysisScreen extends StatefulWidget {
   const MealAnalysisScreen({super.key});
@@ -36,6 +40,48 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
   bool isPicking = false;
 
   String? errorMessage;
+
+  _BackendStatus backendStatus = _BackendStatus.checking;
+
+  @override
+  void initState() {
+    super.initState();
+    checkBackend();
+  }
+
+  Future<void> checkBackend() async {
+    if (!mounted) return;
+
+    setState(() {
+      backendStatus = _BackendStatus.checking;
+    });
+
+    final client = http.Client();
+    var status = _BackendStatus.offline;
+
+    try {
+      final response = await client
+          .get(Uri.parse('${MealAnalysisService.baseUrl}/api/health'))
+          .timeout(const Duration(seconds: 5));
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(utf8.decode(response.bodyBytes));
+        if (data is Map && data['status'] == 'online') {
+          status = _BackendStatus.connected;
+        }
+      }
+    } catch (_) {
+      status = _BackendStatus.offline;
+    } finally {
+      client.close();
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      backendStatus = status;
+    });
+  }
 
   Future<void> pickImage(ImageSource source) async {
     if (isLoading || isPicking) return;
@@ -144,7 +190,9 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
       if (!mounted) return;
 
       setState(() {
-        errorMessage = 'Unable to analyze your meal. Please try again.';
+        errorMessage = e is MealAnalysisException
+            ? e.message
+            : 'Unable to analyze your meal. Please try again.';
       });
     } finally {
       if (mounted) {
@@ -203,6 +251,10 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   buildHeader(),
+
+                  const SizedBox(height: AppSpacing.md),
+
+                  buildBackendStatus(),
 
                   const SizedBox(height: AppSpacing.lg),
 
@@ -302,6 +354,75 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget buildBackendStatus() {
+    final isChecking = backendStatus == _BackendStatus.checking;
+
+    final (label, color, icon) = switch (backendStatus) {
+      _BackendStatus.checking => (
+        'Checking connection...',
+        AppColors.muted,
+        Icons.sync,
+      ),
+      _BackendStatus.connected => (
+        'Backend Connected',
+        AppColors.primary,
+        Icons.wifi,
+      ),
+      _BackendStatus.offline => ('Backend Offline', Colors.red, Icons.wifi_off),
+    };
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          if (isChecking)
+            const SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          else
+            Icon(icon, color: color, size: 22),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: color,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
+                ),
+                const Text(
+                  'Server connection only, not AI quota.',
+                  style: AppTextStyles.caption,
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: isChecking ? null : checkBackend,
+            tooltip: 'Check backend connection',
+            icon: const Icon(Icons.refresh),
+            color: AppColors.primary,
+          ),
+        ],
       ),
     );
   }
