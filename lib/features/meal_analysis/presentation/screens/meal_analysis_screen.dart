@@ -355,7 +355,7 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
             ),
 
             child: const Text(
-              'Nutrition Assistant - Demo',
+              'AI Nutrition Assistant',
               style: TextStyle(
                 color: AppColors.primary,
                 fontSize: 12,
