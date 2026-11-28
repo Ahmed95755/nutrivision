@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+
+
+import 'features/home/screens/home_screen.dart';
+import 'package:material_ui/material_ui.dart';
+import 'core/theme/app_theme.dart';
 
 class NutriVisionApp extends StatelessWidget {
   const NutriVisionApp({super.key});
@@ -8,11 +12,13 @@ class NutriVisionApp extends StatelessWidget {
     return MaterialApp(
       title: 'NutriVision',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-      ),
-      home: const Scaffold(body: Center(child: Text('Welcome to NutriVision'))),
-    );
+
+      theme: AppTheme.lightTheme,
+
+      home: const HomeScreen(),
+        
+      );
+    
   }
 }
+
