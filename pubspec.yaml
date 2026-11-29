@@ -28,6 +28,10 @@ dependencies:
   material_ui: ^1.11.1
   google_fonts: ^9.0.0
 
+  # Meal Analysis
+  image_picker: ^1.2.4
+  http: ^1.6.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

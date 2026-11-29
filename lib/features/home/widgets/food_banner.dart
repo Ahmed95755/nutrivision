@@ -1,5 +1,5 @@
-
 import 'package:material_ui/material_ui.dart';
+
 import '../../../core/theme/app_colors.dart';
 
 class FoodBanner extends StatelessWidget {
@@ -12,10 +12,7 @@ class FoodBanner extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            AppColors.primary,
-            AppColors.secondary,
-          ],
+          colors: [AppColors.primary, AppColors.secondary],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -84,4 +81,3 @@ class FoodBanner extends StatelessWidget {
     );
   }
 }
-

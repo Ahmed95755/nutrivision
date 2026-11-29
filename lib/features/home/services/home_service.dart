@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -17,24 +16,15 @@ class HomeService {
 
     final uid = user.uid;
 
-    final userDoc = await _firestore
-        .collection('users')
-        .doc(uid)
-        .get();
+    final userDoc = await _firestore.collection('users').doc(uid).get();
 
     final userData = userDoc.data() ?? {};
 
     final now = DateTime.now();
 
-    final startOfDay = DateTime(
-      now.year,
-      now.month,
-      now.day,
-    );
+    final startOfDay = DateTime(now.year, now.month, now.day);
 
-    final startOfTomorrow = startOfDay.add(
-      const Duration(days: 1),
-    );
+    final startOfTomorrow = startOfDay.add(const Duration(days: 1));
 
     final mealsSnapshot = await _firestore
         .collection('meals')
@@ -43,10 +33,7 @@ class HomeService {
           'createdAt',
           isGreaterThanOrEqualTo: Timestamp.fromDate(startOfDay),
         )
-        .where(
-          'createdAt',
-          isLessThan: Timestamp.fromDate(startOfTomorrow),
-        )
+        .where('createdAt', isLessThan: Timestamp.fromDate(startOfTomorrow))
         .get();
 
     final meals = mealsSnapshot.docs.map((doc) {
@@ -76,19 +63,14 @@ class HomeService {
     return HomeData(
       userName: userData['name']?.toString() ?? 'User',
       caloriesConsumed: totalCalories,
-      dailyCalorieGoal:
-          (userData['dailyCalorieGoal'] as num?)?.round() ?? 2000,
+      dailyCalorieGoal: (userData['dailyCalorieGoal'] as num?)?.round() ?? 2000,
       proteinConsumed: totalProtein,
-      proteinGoal:
-          (userData['proteinGoal'] as num?)?.toDouble() ?? 80,
+      proteinGoal: (userData['proteinGoal'] as num?)?.toDouble() ?? 80,
       carbsConsumed: totalCarbs,
-      carbsGoal:
-          (userData['carbsGoal'] as num?)?.toDouble() ?? 250,
+      carbsGoal: (userData['carbsGoal'] as num?)?.toDouble() ?? 250,
       fatConsumed: totalFat,
-      fatGoal:
-          (userData['fatGoal'] as num?)?.toDouble() ?? 65,
+      fatGoal: (userData['fatGoal'] as num?)?.toDouble() ?? 65,
       meals: meals,
     );
   }
 }
-
