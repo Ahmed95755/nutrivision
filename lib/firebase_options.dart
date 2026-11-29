@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -52,11 +49,20 @@ class DefaultFirebaseOptions {
     }
   }
 
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyARtkRnwYP6mymdq8gLG6Fma2fJoC9UON4',
+    appId: '1:351249919873:web:44b26961a84c3acc284280',
+    messagingSenderId: '351249919873',
+    projectId: 'nutrivision-d349c',
+    authDomain: 'nutrivision-d349c.firebaseapp.com',
+    storageBucket: 'nutrivision-d349c.firebasestorage.app',
+  );
+
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyD8oLCLufQhysxkjm0CA2c3-fHQyzMN_8c',
-    appId: '1:276993388834:android:e475570dba91b068e8357b',
-    messagingSenderId: '276993388834',
-    projectId: 'nutrivision-7ba01',
-    storageBucket: 'nutrivision-7ba01.firebasestorage.app',
+    apiKey: 'AIzaSyD91nAGEQooU_RZbatcztfTUzhM8pZf5Qk',
+    appId: '1:351249919873:android:2b5ec3664b3878a4284280',
+    messagingSenderId: '351249919873',
+    projectId: 'nutrivision-d349c',
+    storageBucket: 'nutrivision-d349c.firebasestorage.app',
   );
 }
