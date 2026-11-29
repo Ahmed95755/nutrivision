@@ -11,6 +11,7 @@ import '../../../../core/theme/app_text_styles.dart';
 
 import '../../data/models/meal_analysis_model.dart';
 import '../../data/services/meal_analysis_service.dart';
+import '../../data/services/meal_save_service.dart';
 
 import '../widgets/meal_input.dart';
 import '../widgets/meal_image_picker.dart';
@@ -19,7 +20,10 @@ import '../widgets/nutrition_result_card.dart';
 enum _BackendStatus { checking, connected, offline }
 
 class MealAnalysisScreen extends StatefulWidget {
-  const MealAnalysisScreen({super.key});
+  final Widget Function(BuildContext, MealAnalysisModel)?
+  alternativesPageBuilder;
+
+  const MealAnalysisScreen({super.key, this.alternativesPageBuilder});
 
   @override
   State<MealAnalysisScreen> createState() => _MealAnalysisScreenState();
@@ -35,9 +39,78 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
   Uint8List? imageBytes;
 
   MealAnalysisModel? result;
+  MealAnalysisModel? editedResult;
+
+  MealAnalysisModel? get finalMeal =>
+      result == null ? null : editedResult ?? result;
 
   bool isLoading = false;
   bool isPicking = false;
+  bool isSaving = false;
+  bool isSaved = false;
+  String? mealType;
+  MealSaveTarget? saveTarget;
+  String? saveMessage;
+  final mealSaveService = const MealSaveService();
+
+  bool get isBusy => isLoading || isPicking || isSaving;
+
+  void clearSaveState() {
+    isSaved = false;
+    mealType = null;
+    saveTarget = null;
+    saveMessage = null;
+  }
+
+  Future<void> saveMeal() async {
+    final meal = finalMeal;
+    final type = mealType;
+    if (isBusy ||
+        isSaved ||
+        meal == null ||
+        meal.ingredients.isEmpty ||
+        type == null) {
+      return;
+    }
+
+    setState(() {
+      isSaving = true;
+      saveMessage = null;
+    });
+    try {
+      final target = saveTarget ??= mealSaveService.createTarget();
+      await mealSaveService.saveMeal(
+        target: target,
+        analysis: meal,
+        mealType: type,
+      );
+      if (!mounted) return;
+      setState(() {
+        isSaved = true;
+        saveMessage = 'Meal saved successfully.';
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        saveMessage = error is MealSaveException
+            ? error.message
+            : 'Unable to save meal. Please try again.';
+      });
+    } finally {
+      if (mounted) setState(() => isSaving = false);
+    }
+  }
+
+  void openAlternatives() {
+    final meal = finalMeal;
+    final builder = widget.alternativesPageBuilder;
+    if (isBusy || meal == null || meal.ingredients.isEmpty || builder == null) {
+      return;
+    }
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (context) => builder(context, meal)),
+    );
+  }
 
   String? errorMessage;
 
@@ -84,7 +157,7 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
   }
 
   Future<void> pickImage(ImageSource source) async {
-    if (isLoading || isPicking) return;
+    if (isBusy) return;
 
     FocusScope.of(context).unfocus();
 
@@ -128,6 +201,8 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
       setState(() {
         imageBytes = bytes;
         result = null;
+        editedResult = null;
+        clearSaveState();
         errorMessage = null;
       });
     } catch (e) {
@@ -146,15 +221,18 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
   }
 
   void removeImage() {
+    if (isBusy) return;
     setState(() {
       imageBytes = null;
       result = null;
+      editedResult = null;
+      clearSaveState();
       errorMessage = null;
     });
   }
 
   Future<void> analyzeMeal() async {
-    if (isLoading || isPicking) return;
+    if (isBusy) return;
 
     final meal = mealController.text.trim();
 
@@ -162,6 +240,8 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
       setState(() {
         errorMessage = 'Please select a photo or describe your meal.';
         result = null;
+        editedResult = null;
+        clearSaveState();
       });
 
       return;
@@ -172,6 +252,8 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
     setState(() {
       isLoading = true;
       result = null;
+      editedResult = null;
+      clearSaveState();
       errorMessage = null;
     });
 
@@ -185,6 +267,8 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
 
       setState(() {
         result = analysis;
+        editedResult = null;
+        clearSaveState();
       });
     } catch (e) {
       if (!mounted) return;
@@ -204,19 +288,25 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
   }
 
   void resetMeal() {
+    if (isBusy) return;
     mealController.clear();
 
     setState(() {
       imageBytes = null;
       result = null;
+      editedResult = null;
+      clearSaveState();
       errorMessage = null;
     });
   }
 
   void onMealChanged(String value) {
+    if (isBusy) return;
     if (result != null || errorMessage != null) {
       setState(() {
         result = null;
+        editedResult = null;
+        clearSaveState();
         errorMessage = null;
       });
     }
@@ -260,7 +350,7 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
 
                   MealImagePicker(
                     imageBytes: imageBytes,
-                    isBusy: isLoading || isPicking,
+                    isBusy: isBusy,
 
                     onCamera: () {
                       pickImage(ImageSource.camera);
@@ -307,7 +397,7 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
 
                   MealInput(
                     controller: mealController,
-                    isLoading: isLoading || isPicking,
+                    isLoading: isBusy,
                     onChanged: onMealChanged,
                   ),
 
@@ -338,10 +428,23 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
                     buildErrorMessage(),
                   ],
 
-                  if (result != null) ...[
+                  if (finalMeal != null) ...[
                     const SizedBox(height: AppSpacing.lg),
 
-                    NutritionResultCard(analysis: result!),
+                    AbsorbPointer(
+                      absorbing: isSaving || isSaved,
+                      child: NutritionResultCard(
+                        analysis: result!,
+                        onChanged: (updatedMeal) {
+                          setState(() {
+                            editedResult = updatedMeal;
+                            saveMessage = null;
+                          });
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    buildMealActions(),
 
                     const SizedBox(height: AppSpacing.md),
 
@@ -355,6 +458,112 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget buildMealActions() {
+    final hasIngredients = finalMeal?.ingredients.isNotEmpty ?? false;
+    final alternativesAvailable = widget.alternativesPageBuilder != null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Meal Type', style: AppTextStyles.sectionTitle),
+        const SizedBox(height: AppSpacing.sm),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            border: Border.all(color: AppColors.border),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              isExpanded: true,
+              value: mealType,
+              hint: const Text('Select meal type'),
+              items: const [
+                DropdownMenuItem(value: 'breakfast', child: Text('Breakfast')),
+                DropdownMenuItem(value: 'lunch', child: Text('Lunch')),
+                DropdownMenuItem(value: 'dinner', child: Text('Dinner')),
+                DropdownMenuItem(value: 'snack', child: Text('Snack')),
+              ],
+              onChanged: isBusy || isSaved
+                  ? null
+                  : (value) {
+                      setState(() {
+                        mealType = value;
+                        saveMessage = null;
+                      });
+                    },
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        SizedBox(
+          width: double.infinity,
+          height: 52,
+          child: ElevatedButton.icon(
+            onPressed: isBusy || isSaved || !hasIngredients || mealType == null
+                ? null
+                : saveMeal,
+            icon: isSaving
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Icon(
+                    isSaved ? Icons.check_circle_outline : Icons.save_outlined,
+                  ),
+            label: Text(
+              isSaving
+                  ? 'Saving...'
+                  : isSaved
+                  ? 'Meal Saved'
+                  : 'Save Meal',
+            ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: AppColors.surface,
+            ),
+          ),
+        ),
+        if (saveMessage != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            saveMessage!,
+            style: TextStyle(color: isSaved ? AppColors.primary : Colors.red),
+          ),
+        ],
+        if (isSaved) ...[
+          const SizedBox(height: AppSpacing.sm),
+          const Text(
+            'Saved meals cannot be edited here. Analyze another meal to start again.',
+            style: AppTextStyles.caption,
+          ),
+        ],
+        const SizedBox(height: AppSpacing.md),
+        SizedBox(
+          width: double.infinity,
+          height: 52,
+          child: OutlinedButton.icon(
+            onPressed: isBusy || !hasIngredients || !alternativesAvailable
+                ? null
+                : openAlternatives,
+            icon: const Icon(Icons.auto_awesome),
+            label: const Text('Suggest Healthy Alternatives'),
+            style: OutlinedButton.styleFrom(foregroundColor: AppColors.primary),
+          ),
+        ),
+        if (!alternativesAvailable)
+          const Padding(
+            padding: EdgeInsets.only(top: AppSpacing.xs),
+            child: Text(
+              'Alternatives screen will be available after team integration.',
+              style: AppTextStyles.caption,
+            ),
+          ),
+      ],
     );
   }
 
@@ -495,7 +704,7 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
       height: 56,
 
       child: ElevatedButton.icon(
-        onPressed: isLoading || isPicking ? null : analyzeMeal,
+        onPressed: isBusy ? null : analyzeMeal,
 
         icon: isLoading
             ? const SizedBox(
@@ -559,7 +768,7 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
       height: 52,
 
       child: OutlinedButton.icon(
-        onPressed: isLoading || isPicking ? null : resetMeal,
+        onPressed: isBusy ? null : resetMeal,
 
         icon: const Icon(Icons.refresh),
 

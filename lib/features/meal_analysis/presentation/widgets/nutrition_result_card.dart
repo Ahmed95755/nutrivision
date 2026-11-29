@@ -11,8 +11,13 @@ import 'food_item_card.dart';
 
 class NutritionResultCard extends StatefulWidget {
   final MealAnalysisModel analysis;
+  final ValueChanged<MealAnalysisModel>? onChanged;
 
-  const NutritionResultCard({super.key, required this.analysis});
+  const NutritionResultCard({
+    super.key,
+    required this.analysis,
+    this.onChanged,
+  });
 
   @override
   State<NutritionResultCard> createState() => _NutritionResultCardState();
@@ -43,9 +48,10 @@ class _NutritionResultCardState extends State<NutritionResultCard> {
   void updateIngredients(List<FoodItemModel> items) {
     setState(() {
       currentAnalysis = currentAnalysis.withIngredients(items);
-
       isEdited = true;
     });
+
+    widget.onChanged?.call(currentAnalysis);
   }
 
   // Edit ingredient weight.
@@ -175,6 +181,7 @@ class _NutritionResultCardState extends State<NutritionResultCard> {
       currentAnalysis = widget.analysis;
       isEdited = false;
     });
+    widget.onChanged?.call(currentAnalysis);
   }
 
   @override
