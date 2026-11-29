@@ -7,7 +7,7 @@ void main() {
   testWidgets('NutriVision opens the onboarding screen', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const NutriVisionApp());
+    await tester.pumpWidget(const NutriVisionApp(useGoogleFonts: false));
 
     expect(find.byType(OnboardingPage), findsOneWidget);
 
