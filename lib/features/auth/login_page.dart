@@ -7,7 +7,6 @@ import 'auth_button.dart';
 import 'auth_text_field.dart';
 import 'forgot_password_page.dart';
 import 'signup_page.dart';
-import 'profile_setup_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
