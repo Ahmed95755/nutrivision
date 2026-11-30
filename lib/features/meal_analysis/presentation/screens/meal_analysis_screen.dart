@@ -134,7 +134,10 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
 
     try {
       final response = await client
-          .get(Uri.parse('${MealAnalysisService.baseUrl}/api/health'))
+          .get(
+            Uri.parse('${MealAnalysisService.baseUrl}/api/health'),
+            headers: {'ngrok-skip-browser-warning': '1'},
+          )
           .timeout(const Duration(seconds: 5));
 
       if (response.statusCode == 200) {

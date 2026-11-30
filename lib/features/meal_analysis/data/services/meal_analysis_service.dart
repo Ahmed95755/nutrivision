@@ -18,7 +18,7 @@ class MealAnalysisException implements Exception {
 class MealAnalysisService {
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://127.0.0.1:5000',
+    defaultValue: 'https://capitol-vitamins-routing.ngrok-free.dev',
   );
 
   Future<MealAnalysisModel> analyzeMeal(
@@ -41,6 +41,7 @@ class MealAnalysisService {
       final uri = Uri.parse('$baseUrl/api/analyze-meal');
 
       final request = http.MultipartRequest('POST', uri);
+      request.headers['ngrok-skip-browser-warning'] = '1';
 
       if (description.isNotEmpty) {
         request.fields['description'] = description;
