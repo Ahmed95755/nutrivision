@@ -46,9 +46,9 @@ class RecipeSubstitutesBody extends StatelessWidget {
                 MealSummaryCard(result: currentResult),
                 const SizedBox(height: 20),
                 SectionHeader(
-                  title: 'مكونات متوفرة لديك',
+                  title: 'Available Ingredients',
                   subtitle:
-                      '${currentResult.availableIngredients.length} مكونات',
+                      '${currentResult.availableIngredients.length} ingredients',
                 ),
                 const SizedBox(height: 10),
                 AvailableIngredientsWrap(
@@ -56,7 +56,7 @@ class RecipeSubstitutesBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 22),
                 SectionHeader(
-                  title: 'المكونات الناقصة والبدائل',
+                  title: 'Missing Ingredients and Substitutes',
                   subtitle: _buildMissingSubtitle(currentResult),
                 ),
                 const SizedBox(height: 10),
@@ -65,8 +65,8 @@ class RecipeSubstitutesBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 22),
                 const SectionHeader(
-                  title: 'طريقة التحضير الصحية',
-                  subtitle: 'خطوة بخطوة',
+                  title: 'Healthy Preparation Method',
+                  subtitle: 'Step by Step',
                 ),
                 const SizedBox(height: 10),
                 HealthyStepsCard(steps: currentResult.recipe.healthySteps),
@@ -77,9 +77,9 @@ class RecipeSubstitutesBody extends StatelessWidget {
         BottomLogButton(
           calories: currentResult.recipe.calories,
           label: isLogged
-              ? 'تمت الإضافة لسجل اليوم'
+              ? 'Successfully added to your daily log'
               : cubit.isSavingRecipe
-              ? 'جاري الحفظ...'
+              ? 'Saving...'
               : null,
           onPressed: isLogged || cubit.isSavingRecipe
               ? null
@@ -91,9 +91,9 @@ class RecipeSubstitutesBody extends StatelessWidget {
 
   String _buildMissingSubtitle(RecipeMatchResult result) {
     if (result.missingIngredients.isEmpty) {
-      return 'كل المكونات متوفرة!';
+      return 'All ingredients are available!';
     }
-    return '${result.missingIngredients.length} نواقص';
+    return '${result.missingIngredients.length} Missing Items';
   }
 
   Future<void> _handleLogMeal(
@@ -108,31 +108,31 @@ class RecipeSubstitutesBody extends StatelessWidget {
         return Directionality(
           textDirection: TextDirection.rtl,
           child: AlertDialog(
-            title: const Text('اختر نوع الوجبة'),
+            title: const Text('Select the meal type'),
             content: const Text(
-              'سيتم تسجيل القيم الغذائية المعروضة كحصة واحدة. '
-              'تأكد أنها تمثل الكمية التي تناولتها.',
+              'Select the meal type for this recipe. Make sure it represents the portion you consumed.'
+              'Ensure that it represents the amount you consumed.',
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext, 'breakfast'),
-                child: const Text('فطار'),
+                child: const Text('Breakfast'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext, 'lunch'),
-                child: const Text('غداء'),
+                child: const Text('Lunch'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext, 'dinner'),
-                child: const Text('عشاء'),
+                child: const Text('Dinner'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext, 'snack'),
-                child: const Text('سناك'),
+                child: const Text('Snack'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('إلغاء'),
+                child: const Text('Cancel'),
               ),
             ],
           ),
@@ -157,7 +157,7 @@ class RecipeSubstitutesBody extends StatelessWidget {
         SnackBar(
           backgroundColor: AppColors.primaryDark,
           content: Text(
-            'تمت إضافة "${result.recipe.name}" لسجل اليوم بنجاح',
+            'Successfully added "${result.recipe.name}" to your daily log',
             style: const TextStyle(color: AppColors.surface),
           ),
         ),
@@ -167,7 +167,7 @@ class RecipeSubstitutesBody extends StatelessWidget {
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('تعذر حفظ الوصفة. تأكد من الاتصال وحاول مرة أخرى.'),
+          content: Text('Unable to save the recipe. Check your connection and try again.'),
         ),
       );
     }

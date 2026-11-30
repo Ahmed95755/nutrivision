@@ -35,7 +35,7 @@ class BottomLogButton extends StatelessWidget {
             ),
           ),
           child: Text(
-            label ?? 'إضافة لسجل اليوم (+$calories سعرة)',
+            label ?? 'Add to today\'s log(+$calories Calorie)',
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
           ),
         ),

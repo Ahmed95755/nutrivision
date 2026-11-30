@@ -1,10 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:nutrivision/feature/recipe_substitutes/data/repo/recpie_repo.dart';
 import 'package:nutrivision/feature/recipe_substitutes/presentation/cubit/recpie_state.dart';
 import 'package:nutrivision/features/meal_analysis/data/models/meal_record_model.dart';
 import 'package:nutrivision/features/meal_analysis/data/services/meal_save_service.dart';
-
 import '../../data/models/healthy_recipe_model.dart';
 
 class ScanCubit extends Cubit<ScanState> {
@@ -62,8 +60,7 @@ class ScanCubit extends Cubit<ScanState> {
       if (results.isEmpty) {
         emit(
           ScanEmpty(
-            'لم نجد وصفات مطابقة للمكونات المتاحة. جرب تحليل وجبة أخرى.',
-          ),
+'We could not find any recipes that match the available ingredients. Try analyzing another meal.'          ),
         );
 
         return;
@@ -75,7 +72,7 @@ class ScanCubit extends Cubit<ScanState> {
         return;
       }
 
-      emit(ScanFailure('تعذر تحميل قاعدة بيانات الوصفات أو مطابقة المكونات.'));
+      emit(ScanFailure('Unable to load the recipe database or match the ingredients.'));
     }
   }
 

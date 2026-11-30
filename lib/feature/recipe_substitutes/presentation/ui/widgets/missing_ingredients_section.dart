@@ -49,7 +49,7 @@ class _AllIngredientsReadyBanner extends StatelessWidget {
           SizedBox(width: 10),
           Expanded(
             child: Text(
-              'ممتاز! جميع مكونات هذه الوجبة الصحية متوفرة لديك بالفعل.',
+              'Excellent! You already have all the ingredients for this healthy meal.',
               style: TextStyle(
                 color: AppColors.primaryDark,
                 fontSize: 13,

@@ -52,7 +52,7 @@ class RecipeSubstituteScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             const Text(
-              'اكتشف بدائل صحية لوجبتك',
+              'Discover healthy alternatives for your meal',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 22,
@@ -62,7 +62,7 @@ class RecipeSubstituteScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             const Text(
-              'قم بتحليل وجبتك أولاً للحصول على وصفات صحية مناسبة للمكونات المتاحة.',
+              'Analyze your meal first to get suitable healthy recipes for the available ingredients.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 15, height: 1.6),
             ),
@@ -71,7 +71,7 @@ class RecipeSubstituteScreen extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: onScanRequested,
                 icon: const Icon(Icons.camera_alt_outlined),
-                label: const Text('تحليل وجبة'),
+                label: const Text('Analyze Meal'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryDark,
                   foregroundColor: AppColors.surface,
@@ -105,7 +105,7 @@ class RecipeSubstituteScreen extends StatelessWidget {
               },
             ),
       title: const Text(
-        'تحليل الوجبة والبدائل',
+        'Analyze Meal and Discover Alternatives',
         style: TextStyle(
           color: AppColors.textPrimary,
           fontSize: 18,

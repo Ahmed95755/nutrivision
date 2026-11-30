@@ -105,7 +105,7 @@ class _StatusTag extends StatelessWidget {
             : Border.all(color: AppColors.borderSubtle),
       ),
       child: Text(
-        canSubstitute ? 'يمكن استبداله' : 'مكون أساسي',
+        canSubstitute ? 'It can be replaced' : 'Essential ingredient',
         style: TextStyle(
           color: canSubstitute
               ? AppColors.primaryDark
@@ -139,7 +139,7 @@ class _SubstituteBox extends StatelessWidget {
           Row(
             children: [
               const Text(
-                'البديل الصحي: ',
+                'The healthy alternative:',
                 style: TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 12,

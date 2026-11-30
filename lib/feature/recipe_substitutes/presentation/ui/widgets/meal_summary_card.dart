@@ -67,10 +67,10 @@ class _TopBadgesRow extends StatelessWidget {
         _Badge(
           backgroundColor: AppColors.badgeBackground,
           icon: Icons.verified_rounded,
-          label: 'تطابق $matchPercentage%',
+          label: 'match $matchPercentage%',
         ),
         const Spacer(),
-        _Badge(backgroundColor: AppColors.userBubble, label: '$calories سعرة'),
+        _Badge(backgroundColor: AppColors.userBubble, label: '$calories Calorie'),
       ],
     );
   }
@@ -135,11 +135,11 @@ class _MacrosRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _MacroItem(label: 'بروتين', value: '${protein}g'),
+          _MacroItem(label: 'protein', value: '${protein}g'),
           const _VerticalDivider(),
-          _MacroItem(label: 'كارب', value: '${carbs}g'),
+          _MacroItem(label: 'Carbs', value: '${carbs}g'),
           const _VerticalDivider(),
-          _MacroItem(label: 'دهون', value: '${fats}g'),
+          _MacroItem(label: 'Fats', value: '${fats}g'),
         ],
       ),
     );
