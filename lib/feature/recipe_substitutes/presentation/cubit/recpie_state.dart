@@ -10,10 +10,7 @@ class ScanSuccess extends ScanState {
   final List<RecipeMatchResult> matchedRecipes;
   final RecipeMatchResult selectedRecipe; // الوصفة المعروضة حالياً
 
-  ScanSuccess({
-    required this.matchedRecipes,
-    required this.selectedRecipe,
-  });
+  ScanSuccess({required this.matchedRecipes, required this.selectedRecipe});
 }
 
 class ScanEmpty extends ScanState {

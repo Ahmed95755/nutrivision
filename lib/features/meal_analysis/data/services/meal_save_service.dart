@@ -65,7 +65,26 @@ class MealSaveService {
       analysis: analysis,
       mealType: mealType,
     );
-    final data = record.toMap();
+    await _saveRecord(target, record.toMap());
+  }
+
+  Future<void> saveRecipe({
+    required MealSaveTarget target,
+    required RecipeMealRecordModel record,
+  }) async {
+    final uid = _requireUser();
+
+    if (uid != target.userId || uid != record.userId) {
+      throw const MealSaveException('Account changed. Please sign in again.');
+    }
+
+    await _saveRecord(target, record.toMap());
+  }
+
+  Future<void> _saveRecord(
+    MealSaveTarget target,
+    Map<String, dynamic> data,
+  ) async {
     for (final key in ['quantity', 'calories', 'protein', 'carbs', 'fat']) {
       final value = data[key];
       if (value is! num || !value.isFinite || value < 0) {

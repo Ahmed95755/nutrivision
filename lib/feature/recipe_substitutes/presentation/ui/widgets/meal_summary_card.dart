@@ -58,10 +58,7 @@ class _TopBadgesRow extends StatelessWidget {
   final int matchPercentage;
   final int calories;
 
-  const _TopBadgesRow({
-    required this.matchPercentage,
-    required this.calories,
-  });
+  const _TopBadgesRow({required this.matchPercentage, required this.calories});
 
   @override
   Widget build(BuildContext context) {
@@ -73,10 +70,7 @@ class _TopBadgesRow extends StatelessWidget {
           label: 'تطابق $matchPercentage%',
         ),
         const Spacer(),
-        _Badge(
-          backgroundColor: AppColors.userBubble,
-          label: '$calories سعرة',
-        ),
+        _Badge(backgroundColor: AppColors.userBubble, label: '$calories سعرة'),
       ],
     );
   }
@@ -87,11 +81,7 @@ class _Badge extends StatelessWidget {
   final IconData? icon;
   final String label;
 
-  const _Badge({
-    required this.backgroundColor,
-    this.icon,
-    required this.label,
-  });
+  const _Badge({required this.backgroundColor, this.icon, required this.label});
 
   @override
   Widget build(BuildContext context) {

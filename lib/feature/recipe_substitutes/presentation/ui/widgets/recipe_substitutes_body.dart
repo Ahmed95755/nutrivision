@@ -22,6 +22,10 @@ class RecipeSubstitutesBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final currentResult = state.selectedRecipe;
 
+    final cubit = context.read<ScanCubit>();
+
+    final isLogged = cubit.isRecipeLogged(currentResult.recipe.id);
+
     return Column(
       children: [
         Expanded(
@@ -72,7 +76,14 @@ class RecipeSubstitutesBody extends StatelessWidget {
         ),
         BottomLogButton(
           calories: currentResult.recipe.calories,
-          onPressed: () => _handleLogMeal(context, currentResult),
+          label: isLogged
+              ? 'تمت الإضافة لسجل اليوم'
+              : cubit.isSavingRecipe
+              ? 'جاري الحفظ...'
+              : null,
+          onPressed: isLogged || cubit.isSavingRecipe
+              ? null
+              : () => _handleLogMeal(context, currentResult),
         ),
       ],
     );
@@ -85,15 +96,80 @@ class RecipeSubstitutesBody extends StatelessWidget {
     return '${result.missingIngredients.length} نواقص';
   }
 
-  void _handleLogMeal(BuildContext context, RecipeMatchResult result) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: AppColors.primaryDark,
-        content: Text(
-          'تمت إضافة "${result.recipe.name}" لسجل سعراتك اليومية',
-          style: const TextStyle(color: AppColors.surface),
-        ),
-      ),
+  Future<void> _handleLogMeal(
+    BuildContext context,
+    RecipeMatchResult result,
+  ) async {
+    final cubit = context.read<ScanCubit>();
+
+    final mealType = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: AlertDialog(
+            title: const Text('اختر نوع الوجبة'),
+            content: const Text(
+              'سيتم تسجيل القيم الغذائية المعروضة كحصة واحدة. '
+              'تأكد أنها تمثل الكمية التي تناولتها.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, 'breakfast'),
+                child: const Text('فطار'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, 'lunch'),
+                child: const Text('غداء'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, 'dinner'),
+                child: const Text('عشاء'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, 'snack'),
+                child: const Text('سناك'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('إلغاء'),
+              ),
+            ],
+          ),
+        );
+      },
     );
+
+    if (mealType == null || !context.mounted || cubit.isClosed) {
+      return;
+    }
+
+    try {
+      await cubit.logRecipe(result, mealType);
+
+      if (!context.mounted ||
+          cubit.isClosed ||
+          !cubit.isRecipeLogged(result.recipe.id)) {
+        return;
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.primaryDark,
+          content: Text(
+            'تمت إضافة "${result.recipe.name}" لسجل اليوم بنجاح',
+            style: const TextStyle(color: AppColors.surface),
+          ),
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('تعذر حفظ الوصفة. تأكد من الاتصال وحاول مرة أخرى.'),
+        ),
+      );
+    }
   }
 }

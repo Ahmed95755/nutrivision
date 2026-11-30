@@ -40,3 +40,56 @@ class MealRecordModel {
     };
   }
 }
+
+class RecipeMealRecordModel {
+  final String userId;
+  final String foodName;
+  final String mealType;
+  final num calories;
+  final num protein;
+  final num carbs;
+  final num fat;
+
+  const RecipeMealRecordModel({
+    required this.userId,
+    required this.foodName,
+    required this.mealType,
+    required this.calories,
+    required this.protein,
+    required this.carbs,
+    required this.fat,
+  });
+
+  Map<String, dynamic> toMap() {
+    if (userId.trim().isEmpty) {
+      throw ArgumentError('User must be logged in.');
+    }
+
+    if (foodName.trim().isEmpty) {
+      throw ArgumentError('Recipe name is missing.');
+    }
+
+    if (!['breakfast', 'lunch', 'dinner', 'snack'].contains(mealType)) {
+      throw ArgumentError('Invalid meal type.');
+    }
+
+    for (final value in [calories, protein, carbs, fat]) {
+      if (!value.isFinite || value < 0) {
+        throw ArgumentError('Invalid nutrition values.');
+      }
+    }
+
+    return {
+      'userId': userId,
+      'foodName': foodName,
+      'quantity': 1,
+      'unit': 'serving',
+      'calories': calories,
+      'protein': protein,
+      'carbs': carbs,
+      'fat': fat,
+      'mealType': mealType,
+      'source': 'recipe',
+    };
+  }
+}

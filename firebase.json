@@ -1,1 +1,26 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"nutrivision-d349c","appId":"1:351249919873:android:2b5ec3664b3878a4284280","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"nutrivision-d349c","configurations":{"android":"1:351249919873:android:2b5ec3664b3878a4284280","web":"1:351249919873:web:44b26961a84c3acc284280"}}}}}}
+{
+    "flutter":  {
+                    "platforms":  {
+                                      "android":  {
+                                                      "default":  {
+                                                                      "projectId":  "nutrivision-d349c",
+                                                                      "appId":  "1:351249919873:android:2b5ec3664b3878a4284280",
+                                                                      "fileOutput":  "android/app/google-services.json"
+                                                                  }
+                                                  },
+                                      "dart":  {
+                                                   "lib/firebase_options.dart":  {
+                                                                                     "projectId":  "nutrivision-d349c",
+                                                                                     "configurations":  {
+                                                                                                            "android":  "1:351249919873:android:2b5ec3664b3878a4284280",
+                                                                                                            "web":  "1:351249919873:web:44b26961a84c3acc284280"
+                                                                                                        }
+                                                                                 }
+                                               }
+                                  }
+                },
+    "firestore":  {
+                      "rules":  "firestore.rules",
+                      "indexes":  "firestore.indexes.json"
+                  }
+}

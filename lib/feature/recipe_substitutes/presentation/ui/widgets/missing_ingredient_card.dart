@@ -43,10 +43,7 @@ class MissingIngredientCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               item.note!,
-              style: const TextStyle(
-                color: AppColors.textMuted,
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
             ),
           ],
         ],
@@ -59,19 +56,20 @@ class _HeaderRow extends StatelessWidget {
   final String name;
   final bool canSubstitute;
 
-  const _HeaderRow({
-    required this.name,
-    required this.canSubstitute,
-  });
+  const _HeaderRow({required this.name, required this.canSubstitute});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         Icon(
-          canSubstitute ? Icons.swap_horiz_rounded : Icons.priority_high_rounded,
+          canSubstitute
+              ? Icons.swap_horiz_rounded
+              : Icons.priority_high_rounded,
           size: 20,
-          color: canSubstitute ? AppColors.primaryDark : AppColors.textSecondary,
+          color: canSubstitute
+              ? AppColors.primaryDark
+              : AppColors.textSecondary,
         ),
         const SizedBox(width: 8),
         Expanded(
@@ -102,12 +100,16 @@ class _StatusTag extends StatelessWidget {
       decoration: BoxDecoration(
         color: canSubstitute ? AppColors.badgeBackground : AppColors.background,
         borderRadius: BorderRadius.circular(10),
-        border: canSubstitute ? null : Border.all(color: AppColors.borderSubtle),
+        border: canSubstitute
+            ? null
+            : Border.all(color: AppColors.borderSubtle),
       ),
       child: Text(
         canSubstitute ? 'يمكن استبداله' : 'مكون أساسي',
         style: TextStyle(
-          color: canSubstitute ? AppColors.primaryDark : AppColors.textSecondary,
+          color: canSubstitute
+              ? AppColors.primaryDark
+              : AppColors.textSecondary,
           fontSize: 11,
           fontWeight: FontWeight.w700,
         ),
@@ -120,10 +122,7 @@ class _SubstituteBox extends StatelessWidget {
   final String substituteName;
   final String? note;
 
-  const _SubstituteBox({
-    required this.substituteName,
-    this.note,
-  });
+  const _SubstituteBox({required this.substituteName, this.note});
 
   @override
   Widget build(BuildContext context) {
@@ -163,10 +162,7 @@ class _SubstituteBox extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               note!,
-              style: const TextStyle(
-                color: AppColors.textBody,
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: AppColors.textBody, fontSize: 12),
             ),
           ],
         ],

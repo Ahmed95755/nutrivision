@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nutrivision/core/themes/app_colors.dart';
 import 'package:nutrivision/feature/recipe_substitutes/data/models/healthy_recipe_model.dart';
 
-
 class SuggestedRecipesSelector extends StatelessWidget {
   final List<RecipeMatchResult> recipes;
   final RecipeMatchResult selectedRecipe;

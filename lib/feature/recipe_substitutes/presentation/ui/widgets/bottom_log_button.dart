@@ -3,12 +3,14 @@ import 'package:nutrivision/core/themes/app_colors.dart';
 
 class BottomLogButton extends StatelessWidget {
   final int calories;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
+  final String? label;
 
   const BottomLogButton({
     super.key,
     required this.calories,
     required this.onPressed,
+    this.label,
   });
 
   @override
@@ -33,7 +35,7 @@ class BottomLogButton extends StatelessWidget {
             ),
           ),
           child: Text(
-            'إضافة لسجل اليوم (+$calories سعرة)',
+            label ?? 'إضافة لسجل اليوم (+$calories سعرة)',
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
           ),
         ),

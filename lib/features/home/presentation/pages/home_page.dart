@@ -1,3 +1,8 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nutrivision/core/service/recipe_matcher_service.dart';
+import 'package:nutrivision/feature/recipe_substitutes/data/repo/recpie_repo.dart';
+import 'package:nutrivision/feature/recipe_substitutes/presentation/cubit/recpie_cubit.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nutrivision/core/theme/app_colors.dart';
@@ -19,6 +24,14 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int selectedIndex = 0;
+
+  final ScanCubit _recipeCubit = ScanCubit(ScanRepo(RecipeMatcherService()));
+
+  @override
+  void dispose() {
+    _recipeCubit.close();
+    super.dispose();
+  }
 
   final List<Widget?> pages = List<Widget?>.filled(4, null);
 
@@ -44,10 +57,28 @@ class _HomePageState extends State<HomePage> {
         return createHomeScreen();
 
       case 1:
-        return const MealAnalysisScreen();
+        return MealAnalysisScreen(
+          alternativesPageBuilder: (context, meal) {
+            final names = meal.ingredients
+                .map((ingredient) => ingredient.name)
+                .toList();
+
+            return BlocProvider.value(
+              value: _recipeCubit,
+              child: RecipeAlternativesEntry(ingredientNames: names),
+            );
+          },
+        );
 
       case 2:
-        return const RecipeSubstituteScreen();
+        return BlocProvider.value(
+          value: _recipeCubit,
+          child: RecipeSubstituteScreen(
+            onScanRequested: () {
+              selectPage(1);
+            },
+          ),
+        );
 
       case 3:
         return const ProfileScreen();
