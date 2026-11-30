@@ -7,7 +7,9 @@ import '../services/home_service.dart';
 import '../widgets/food_banner.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final VoidCallback? onScanRequested;
+
+  const HomeScreen({super.key, this.onScanRequested});
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +25,8 @@ class HomeScreen extends StatelessWidget {
         }
 
         if (snapshot.hasError) {
+          debugPrint("HOME ERROR: ${snapshot.error}");
+          debugPrint("HOME ERROR: ${snapshot.error}");
           final isLoggedIn = FirebaseAuth.instance.currentUser != null;
 
           return Scaffold(
@@ -185,10 +189,11 @@ class HomeScreen extends StatelessWidget {
                       icon: Icons.camera_alt_rounded,
                       color: AppColors.lightGreen,
                       onTap: () {
-                        _showMessage(
-                          context,
-                          'Food Scanner will be connected soon',
-                        );
+                        if (onScanRequested != null) {
+                          onScanRequested!();
+                        } else {
+                          _showMessage(context, 'Food Scanner is unavailable');
+                        }
                       },
                     ),
                   ),
