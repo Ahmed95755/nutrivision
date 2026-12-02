@@ -1,0 +1,425 @@
+[
+    {
+        "id":  "chicken_breast",
+        "name":  "صدر دجاج",
+        "aliases":  [
+                        "chicken",
+                        "chicken breast",
+                        "grilled chicken",
+                        "roasted chicken",
+                        "cooked chicken",
+                        "grilled chicken breast",
+                        "دجاج",
+                        "فراخ",
+                        "فراخ مشوية"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "مطهي بدون جلد",
+        "nutrition_per_100g":  {
+                                   "calories":  165,
+                                   "protein":  31,
+                                   "carbs":  0,
+                                   "fat":  3.6
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "rice",
+        "name":  "أرز أبيض",
+        "aliases":  [
+                        "rice",
+                        "white rice",
+                        "cooked rice",
+                        "cooked white rice",
+                        "steamed rice",
+                        "أرز",
+                        "رز",
+                        "رز أبيض"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "مطهي",
+        "nutrition_per_100g":  {
+                                   "calories":  130,
+                                   "protein":  2.7,
+                                   "carbs":  28.2,
+                                   "fat":  0.3
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "brown_rice",
+        "name":  "أرز بني",
+        "aliases":  [
+                        "brown rice",
+                        "cooked brown rice",
+                        "رز بني"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "مطهي",
+        "nutrition_per_100g":  {
+                                   "calories":  123,
+                                   "protein":  2.7,
+                                   "carbs":  25.6,
+                                   "fat":  1
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "egg",
+        "name":  "بيض",
+        "aliases":  [
+                        "egg",
+                        "eggs",
+                        "boiled egg",
+                        "boiled eggs",
+                        "hard boiled egg",
+                        "بيض مسلوق"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "مسلوق ومقشر",
+        "nutrition_per_100g":  {
+                                   "calories":  155,
+                                   "protein":  12.6,
+                                   "carbs":  1.1,
+                                   "fat":  10.6
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "tuna",
+        "name":  "تونة",
+        "aliases":  [
+                        "tuna",
+                        "canned tuna",
+                        "tuna in water",
+                        "tuna fish",
+                        "سمك تونة"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "محفوظة بالماء ومصفاة",
+        "nutrition_per_100g":  {
+                                   "calories":  116,
+                                   "protein":  25.5,
+                                   "carbs":  0,
+                                   "fat":  0.8
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "oats",
+        "name":  "شوفان",
+        "aliases":  [
+                        "oats",
+                        "oatmeal",
+                        "rolled oats",
+                        "dry oats"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "جاف قبل التحضير",
+        "nutrition_per_100g":  {
+                                   "calories":  379,
+                                   "protein":  13.2,
+                                   "carbs":  67.7,
+                                   "fat":  6.5
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "yogurt",
+        "name":  "زبادي قليل الدسم",
+        "aliases":  [
+                        "yogurt",
+                        "yoghurt",
+                        "plain yogurt",
+                        "low fat yogurt",
+                        "زبادي",
+                        "لبن زبادي"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "سادة بدون سكر",
+        "nutrition_per_100g":  {
+                                   "calories":  63,
+                                   "protein":  5.3,
+                                   "carbs":  7,
+                                   "fat":  1.6
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "banana",
+        "name":  "موز",
+        "aliases":  [
+                        "banana",
+                        "bananas"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "مقشر",
+        "nutrition_per_100g":  {
+                                   "calories":  89,
+                                   "protein":  1.1,
+                                   "carbs":  22.8,
+                                   "fat":  0.3
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "apple",
+        "name":  "تفاح",
+        "aliases":  [
+                        "apple",
+                        "apples"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "طازج",
+        "nutrition_per_100g":  {
+                                   "calories":  52,
+                                   "protein":  0.3,
+                                   "carbs":  13.8,
+                                   "fat":  0.2
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "tomato",
+        "name":  "طماطم",
+        "aliases":  [
+                        "tomato",
+                        "tomatoes",
+                        "بندورة"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "طازجة",
+        "nutrition_per_100g":  {
+                                   "calories":  18,
+                                   "protein":  0.9,
+                                   "carbs":  3.9,
+                                   "fat":  0.2
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "cucumber",
+        "name":  "خيار",
+        "aliases":  [
+                        "cucumber",
+                        "cucumbers"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "طازج",
+        "nutrition_per_100g":  {
+                                   "calories":  15,
+                                   "protein":  0.7,
+                                   "carbs":  3.6,
+                                   "fat":  0.1
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "carrot",
+        "name":  "جزر",
+        "aliases":  [
+                        "carrot",
+                        "carrots"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "طازج قبل التحضير",
+        "nutrition_per_100g":  {
+                                   "calories":  41,
+                                   "protein":  0.9,
+                                   "carbs":  9.6,
+                                   "fat":  0.2
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "potato",
+        "name":  "بطاطس",
+        "aliases":  [
+                        "potato",
+                        "potatoes",
+                        "boiled potato",
+                        "boiled potatoes",
+                        "بطاطا",
+                        "بطاطس مسلوقة"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "مسلوقة",
+        "nutrition_per_100g":  {
+                                   "calories":  87,
+                                   "protein":  1.9,
+                                   "carbs":  20.1,
+                                   "fat":  0.1
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "broccoli",
+        "name":  "بروكلي",
+        "aliases":  [
+                        "broccoli",
+                        "cooked broccoli",
+                        "steamed broccoli"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "مطهي بالبخار",
+        "nutrition_per_100g":  {
+                                   "calories":  35,
+                                   "protein":  2.4,
+                                   "carbs":  7.2,
+                                   "fat":  0.4
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "lentils",
+        "name":  "عدس",
+        "aliases":  [
+                        "lentils",
+                        "lentil",
+                        "red lentils",
+                        "cooked lentils",
+                        "عدس أحمر"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "مطهي",
+        "nutrition_per_100g":  {
+                                   "calories":  116,
+                                   "protein":  9,
+                                   "carbs":  20.1,
+                                   "fat":  0.4
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "chickpeas",
+        "name":  "حمص",
+        "aliases":  [
+                        "chickpeas",
+                        "chickpea",
+                        "garbanzo beans",
+                        "cooked chickpeas"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "مطهي",
+        "nutrition_per_100g":  {
+                                   "calories":  164,
+                                   "protein":  8.9,
+                                   "carbs":  27.4,
+                                   "fat":  2.6
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "whole_wheat_bread",
+        "name":  "خبز حبوب كاملة",
+        "aliases":  [
+                        "whole wheat bread",
+                        "whole grain bread",
+                        "brown bread",
+                        "whole wheat toast",
+                        "خبز أسمر",
+                        "توست أسمر"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "جاهز للأكل",
+        "nutrition_per_100g":  {
+                                   "calories":  247,
+                                   "protein":  13,
+                                   "carbs":  41,
+                                   "fat":  3.4
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "olive_oil",
+        "name":  "زيت زيتون",
+        "aliases":  [
+                        "olive oil",
+                        "extra virgin olive oil"
+                    ],
+        "is_essential":  false,
+        "substitute_name":  "زيت الكانولا",
+        "substitute_note":  "يمكن استخدام نفس الوزن مع مراجعة القيم الغذائية.",
+        "preparation":  "كما هو",
+        "nutrition_per_100g":  {
+                                   "calories":  884,
+                                   "protein":  0,
+                                   "carbs":  0,
+                                   "fat":  100
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "onion",
+        "name":  "بصل",
+        "aliases":  [
+                        "onion",
+                        "onions"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "طازج قبل التحضير",
+        "nutrition_per_100g":  {
+                                   "calories":  40,
+                                   "protein":  1.1,
+                                   "carbs":  9.3,
+                                   "fat":  0.1
+                               },
+        "nutrition_is_estimated":  true
+    },
+    {
+        "id":  "lemon",
+        "name":  "عصير ليمون",
+        "aliases":  [
+                        "lemon",
+                        "lemon juice",
+                        "ليمون"
+                    ],
+        "is_essential":  true,
+        "substitute_name":  null,
+        "substitute_note":  null,
+        "preparation":  "عصير طازج",
+        "nutrition_per_100g":  {
+                                   "calories":  22,
+                                   "protein":  0.4,
+                                   "carbs":  6.9,
+                                   "fat":  0.2
+                               },
+        "nutrition_is_estimated":  true
+    }
+]

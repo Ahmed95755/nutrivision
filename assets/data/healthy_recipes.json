@@ -1,0 +1,506 @@
+[
+    {
+        "id":  "chicken_rice",
+        "name":  "دجاج مشوي مع الأرز",
+        "calories":  505,
+        "protein":  51,
+        "carbs":  46,
+        "fats":  11,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "chicken_breast",
+                                     "rice",
+                                     "tomato",
+                                     "olive_oil"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "chicken_breast",
+                                       "grams":  150
+                                   },
+                                   {
+                                       "ingredient_id":  "rice",
+                                       "grams":  150
+                                   },
+                                   {
+                                       "ingredient_id":  "tomato",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "olive_oil",
+                                       "grams":  5
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: صدر دجاج: 150 جم (مطهي بدون جلد)، أرز أبيض: 150 جم (مطهي)، طماطم: 100 جم (طازجة)، زيت زيتون: 5 جم (كما هو)",
+                              "استخدم صدور دجاج مطهية جيداً بدون جلد.",
+                              "قدم الدجاج مع الأرز المطهي والطماطم.",
+                              "أضف زيت الزيتون بالكمية المحددة.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "chicken_vegetables",
+        "name":  "دجاج مع الخضار",
+        "calories":  385,
+        "protein":  51,
+        "carbs":  20,
+        "fats":  11,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "chicken_breast",
+                                     "broccoli",
+                                     "carrot",
+                                     "olive_oil"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "chicken_breast",
+                                       "grams":  150
+                                   },
+                                   {
+                                       "ingredient_id":  "broccoli",
+                                       "grams":  150
+                                   },
+                                   {
+                                       "ingredient_id":  "carrot",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "olive_oil",
+                                       "grams":  5
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: صدر دجاج: 150 جم (مطهي بدون جلد)، بروكلي: 150 جم (مطهي بالبخار)، جزر: 100 جم (طازج قبل التحضير)، زيت زيتون: 5 جم (كما هو)",
+                              "اطه البروكلي والجزر بالبخار.",
+                              "قطع الدجاج المطهي وأضفه للخضار.",
+                              "أضف زيت الزيتون وقدم الوجبة.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "chicken_brown_rice",
+        "name":  "دجاج مع الأرز البني",
+        "calories":  499,
+        "protein":  44,
+        "carbs":  53,
+        "fats":  12,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "chicken_breast",
+                                     "brown_rice",
+                                     "broccoli",
+                                     "olive_oil"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "chicken_breast",
+                                       "grams":  120
+                                   },
+                                   {
+                                       "ingredient_id":  "brown_rice",
+                                       "grams":  180
+                                   },
+                                   {
+                                       "ingredient_id":  "broccoli",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "olive_oil",
+                                       "grams":  5
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: صدر دجاج: 120 جم (مطهي بدون جلد)، أرز بني: 180 جم (مطهي)، بروكلي: 100 جم (مطهي بالبخار)، زيت زيتون: 5 جم (كما هو)",
+                              "جهز الأرز البني المطهي.",
+                              "أضف الدجاج المطهي والبروكلي.",
+                              "وزع زيت الزيتون على الوجبة.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "tuna_salad",
+        "name":  "سلطة التونة",
+        "calories":  228,
+        "protein":  33,
+        "carbs":  11,
+        "fats":  6,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "tuna",
+                                     "tomato",
+                                     "cucumber",
+                                     "lemon",
+                                     "olive_oil"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "tuna",
+                                       "grams":  120
+                                   },
+                                   {
+                                       "ingredient_id":  "tomato",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "cucumber",
+                                       "grams":  150
+                                   },
+                                   {
+                                       "ingredient_id":  "lemon",
+                                       "grams":  20
+                                   },
+                                   {
+                                       "ingredient_id":  "olive_oil",
+                                       "grams":  5
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: تونة: 120 جم (محفوظة بالماء ومصفاة)، طماطم: 100 جم (طازجة)، خيار: 150 جم (طازج)، عصير ليمون: 20 جم (عصير طازج)، زيت زيتون: 5 جم (كما هو)",
+                              "صف التونة جيداً.",
+                              "قطع الطماطم والخيار.",
+                              "اخلط المكونات وأضف الليمون والزيت.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "tuna_sandwich",
+        "name":  "ساندوتش التونة",
+        "calories":  344,
+        "protein":  38,
+        "carbs":  38,
+        "fats":  4,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "tuna",
+                                     "whole_wheat_bread",
+                                     "cucumber",
+                                     "yogurt"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "tuna",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "whole_wheat_bread",
+                                       "grams":  80
+                                   },
+                                   {
+                                       "ingredient_id":  "cucumber",
+                                       "grams":  80
+                                   },
+                                   {
+                                       "ingredient_id":  "yogurt",
+                                       "grams":  30
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: تونة: 100 جم (محفوظة بالماء ومصفاة)، خبز حبوب كاملة: 80 جم (جاهز للأكل)، خيار: 80 جم (طازج)، زبادي قليل الدسم: 30 جم (سادة بدون سكر)",
+                              "اخلط التونة المصفاة مع الزبادي.",
+                              "ضع الخليط داخل خبز الحبوب الكاملة.",
+                              "أضف شرائح الخيار.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "egg_potato",
+        "name":  "البيض مع البطاطس",
+        "calories":  374,
+        "protein":  17,
+        "carbs":  41,
+        "fats":  16,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "egg",
+                                     "potato",
+                                     "tomato",
+                                     "olive_oil"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "egg",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "potato",
+                                       "grams":  180
+                                   },
+                                   {
+                                       "ingredient_id":  "tomato",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "olive_oil",
+                                       "grams":  5
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: بيض: 100 جم (مسلوق ومقشر)، بطاطس: 180 جم (مسلوقة)، طماطم: 100 جم (طازجة)، زيت زيتون: 5 جم (كما هو)",
+                              "اسلق البيض والبطاطس حتى تمام النضج.",
+                              "قطع المكونات إلى شرائح.",
+                              "قدمها مع الطماطم وزيت الزيتون.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "egg_toast",
+        "name":  "البيض مع التوست",
+        "calories":  336,
+        "protein":  22,
+        "carbs":  33,
+        "fats":  13,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "egg",
+                                     "whole_wheat_bread",
+                                     "cucumber",
+                                     "tomato"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "egg",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "whole_wheat_bread",
+                                       "grams":  60
+                                   },
+                                   {
+                                       "ingredient_id":  "cucumber",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "tomato",
+                                       "grams":  100
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: بيض: 100 جم (مسلوق ومقشر)، خبز حبوب كاملة: 60 جم (جاهز للأكل)، خيار: 100 جم (طازج)، طماطم: 100 جم (طازجة)",
+                              "اسلق البيض حتى تمام النضج.",
+                              "حمص خبز الحبوب الكاملة دون إضافة زبدة.",
+                              "قدم البيض مع التوست والخضار.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "banana_oats",
+        "name":  "الشوفان بالموز والزبادي",
+        "calories":  373,
+        "protein":  16,
+        "carbs":  67,
+        "fats":  6,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "oats",
+                                     "banana",
+                                     "yogurt"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "oats",
+                                       "grams":  50
+                                   },
+                                   {
+                                       "ingredient_id":  "banana",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "yogurt",
+                                       "grams":  150
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: شوفان: 50 جم (جاف قبل التحضير)، موز: 100 جم (مقشر)، زبادي قليل الدسم: 150 جم (سادة بدون سكر)",
+                              "اخلط الشوفان مع قليل من الماء واتركه ينضج.",
+                              "اتركه يبرد قليلاً ثم أضف الزبادي.",
+                              "قطع الموز وأضفه دون سكر إضافي.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "apple_oats",
+        "name":  "الشوفان بالتفاح والزبادي",
+        "calories":  362,
+        "protein":  15,
+        "carbs":  65,
+        "fats":  6,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "oats",
+                                     "apple",
+                                     "yogurt"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "oats",
+                                       "grams":  50
+                                   },
+                                   {
+                                       "ingredient_id":  "apple",
+                                       "grams":  150
+                                   },
+                                   {
+                                       "ingredient_id":  "yogurt",
+                                       "grams":  150
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: شوفان: 50 جم (جاف قبل التحضير)، تفاح: 150 جم (طازج)، زبادي قليل الدسم: 150 جم (سادة بدون سكر)",
+                              "اطه الشوفان بالماء.",
+                              "قطع التفاح إلى مكعبات صغيرة.",
+                              "أضف الزبادي والتفاح بعد أن يبرد الشوفان.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "lentil_soup",
+        "name":  "شوربة العدس والجزر",
+        "calories":  364,
+        "protein":  21,
+        "carbs":  60,
+        "fats":  6,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "lentils",
+                                     "carrot",
+                                     "onion",
+                                     "olive_oil",
+                                     "lemon"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "lentils",
+                                       "grams":  220
+                                   },
+                                   {
+                                       "ingredient_id":  "carrot",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "onion",
+                                       "grams":  50
+                                   },
+                                   {
+                                       "ingredient_id":  "olive_oil",
+                                       "grams":  5
+                                   },
+                                   {
+                                       "ingredient_id":  "lemon",
+                                       "grams":  15
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: عدس: 220 جم (مطهي)، جزر: 100 جم (طازج قبل التحضير)، بصل: 50 جم (طازج قبل التحضير)، زيت زيتون: 5 جم (كما هو)، عصير ليمون: 15 جم (عصير طازج)",
+                              "اطه الجزر والبصل في الماء حتى يلين.",
+                              "أضف العدس المطهي واترك الخليط يغلي.",
+                              "اخلط الشوربة وأضف الزيت والليمون.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "chickpea_salad",
+        "name":  "سلطة الحمص",
+        "calories":  377,
+        "protein":  18,
+        "carbs":  58,
+        "fats":  10,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "chickpeas",
+                                     "tomato",
+                                     "cucumber",
+                                     "lemon",
+                                     "olive_oil"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "chickpeas",
+                                       "grams":  180
+                                   },
+                                   {
+                                       "ingredient_id":  "tomato",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "cucumber",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "lemon",
+                                       "grams":  20
+                                   },
+                                   {
+                                       "ingredient_id":  "olive_oil",
+                                       "grams":  5
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: حمص: 180 جم (مطهي)، طماطم: 100 جم (طازجة)، خيار: 100 جم (طازج)، عصير ليمون: 20 جم (عصير طازج)، زيت زيتون: 5 جم (كما هو)",
+                              "استخدم حمصاً مطهياً ومصفى.",
+                              "قطع الطماطم والخيار.",
+                              "اخلط المكونات مع الليمون وزيت الزيتون.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    },
+    {
+        "id":  "fruit_yogurt",
+        "name":  "الزبادي بالفواكه",
+        "calories":  267,
+        "protein":  12,
+        "carbs":  51,
+        "fats":  4,
+        "servings":  1,
+        "nutrition_is_estimated":  true,
+        "required_ingredients":  [
+                                     "yogurt",
+                                     "banana",
+                                     "apple"
+                                 ],
+        "ingredient_amounts":  [
+                                   {
+                                       "ingredient_id":  "yogurt",
+                                       "grams":  200
+                                   },
+                                   {
+                                       "ingredient_id":  "banana",
+                                       "grams":  100
+                                   },
+                                   {
+                                       "ingredient_id":  "apple",
+                                       "grams":  100
+                                   }
+                               ],
+        "healthy_steps":  [
+                              "جهز مقادير حصة واحدة: زبادي قليل الدسم: 200 جم (سادة بدون سكر)، موز: 100 جم (مقشر)، تفاح: 100 جم (طازج)",
+                              "اغسل التفاح وقشر الموز.",
+                              "قطع الفاكهة إلى قطع صغيرة.",
+                              "اخلط الفاكهة بالزبادي السادة.",
+                              "القيم الغذائية تقديرية للحصة المحددة، وتتغير بتغيير الكميات أو المكونات."
+                          ],
+        "nutrition_reference":  "Approximate generic food values; review against USDA FoodData Central."
+    }
+]
