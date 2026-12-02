@@ -782,8 +782,13 @@ NutriVision was developed as a collaborative academic project.
 
 The project combines authentication, profile management, home dashboard, AI meal analysis, recipe recommendations, database integration, backend development, testing, and application integration.
 
+
 ---
 
 ## NutriVision
 
 Understand your meals. Track your nutrition. Build healthier habits.
+
+## Project Roadmap
+
+![NutriVision Project Roadmap](roadmap.png)
